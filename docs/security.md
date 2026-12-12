@@ -2,33 +2,64 @@
 
 The primary boundary separates **what an AI assistant can request** from **what the independently protected control services authorize**. The assistant does not manage its own security policy.
 
-## Trust zones
+## Security architecture
 
-```mermaid
-%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
-flowchart LR
-    subgraph I["AI and intent"]
-        A["AI assistant"]
-        H["Human approval"]
-    end
-    subgraph X["Bounded execution"]
-        M["Scoped MCP interface"]
-        J["Isolated job runner"]
-        P["Managed application service"]
-    end
-    subgraph C["Protected enforcement"]
-        E["Authorization and resource policy"]
-        G["Restricted Git publisher"]
-        F["Protected infrastructure configuration"]
-    end
-    A --> M
-    H --> E
-    M --> E
-    E --> J
-    E --> P
-    E --> G
-    F -.-> E
-```
+<table width="100%"><tr><td align="center">
+<img src="https://api.iconify.design/lucide:bot.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>AI Assistant</strong><br>
+<sub>Requests permitted operations · Receives results</sub>
+</td></tr></table>
+
+<p align="center">↓</p>
+
+<table width="100%"><tr><td align="center">
+<img src="https://api.iconify.design/lucide:shield-check.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Protected Control Plane</strong><br>
+<sub>Authorization · Policy enforcement · Resource limits</sub>
+</td></tr></table>
+
+<p align="center">↓</p>
+
+<table width="100%">
+<thead><tr><th align="center" colspan="2"><img src="https://api.iconify.design/lucide:lock-keyhole.svg?color=%23737373" width="24" height="24" alt=""><br>Restricted Execution Environment</th></tr></thead>
+<tbody>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:folder-lock.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Workspace</strong><br>
+<sub>Approved project files</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:box.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Job Isolation</strong><br>
+<sub>Rootless containers</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:gauge.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Resource Control</strong><br>
+<sub>Execution limits</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:server-cog.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Runtime Services</strong><br>
+<sub>Managed processes</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:git-branch.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Git Protection</strong><br>
+<sub>Restricted publishing</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:clipboard-check.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Audit &amp; Evidence</strong><br>
+<sub>Logs and test results</sub>
+</td>
+</tr>
+</tbody></table>
 
 ## Controls
 
