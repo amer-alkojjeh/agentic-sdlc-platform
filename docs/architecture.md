@@ -1,71 +1,86 @@
 # Architecture and workflow
 
-## Architectural intent
+The platform connects natural-language engineering requests to a controlled cloud development environment through **Model Context Protocol (MCP)**. It separates **AI decisions**, **tool-mediated execution**, and **independently protected authorization**.
 
-The Agentic SDLC Platform makes cloud-hosted engineering capabilities accessible through a natural-language assistant without giving that assistant unrestricted administrative control of the host.
+## Logical architecture
 
-The platform separates **intent and orchestration** (AI assistant) from **execution and enforcement** (MCP services, job executor, managed runtime, publisher and privileged infrastructure). Privilege boundaries are system-enforced rather than relying solely on assistant instructions.
+```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
+flowchart TB
+    H["Engineer / approval authority"] <--> A["AI assistant"]
+    A <--> M["Scoped MCP tools"]
+    M --> C["Policy-enforcing control services"]
+    subgraph ENV["Bounded development environment"]
+        direction LR
+        J["Isolated jobs"]
+        P["Managed application runtime"]
+        G["Restricted Git publisher"]
+    end
+    C --> J
+    C --> P
+    C --> G
+    J --> V["Build / test evidence"]
+    P --> V
+    V --> A
+    G --> R["Authorized repository / branch"]
+    S["Protected infrastructure configuration"] -.-> C
+```
 
-## Logical components
+## Component responsibilities
 
 | Component | Responsibility |
 |---|---|
-| AI assistant | Interprets engineer instructions, chooses permitted operations, examines results and proposes subsequent work |
-| MCP integration | Typed tool surface exposing narrowly scoped, auditable operations |
-| Privileged control plane | Enforces approved resources, tool scope, quotas and command restrictions |
-| Development workspace | Stores approved project sources and job outputs within an allocated working area |
-| Isolated job runner | Executes development tasks in bounded, disposable, non-privileged environments |
-| Managed application runtime | Starts, maintains and stops an application independently of individual development jobs |
-| Validation channel | Returns exit status, test results, logs and UI evidence for analysis |
-| Git publisher | Performs only authorized branch-oriented version-control operations |
-| Human approval boundary | Reserves sensitive publishing, policy changes and production decisions for the engineer |
+| Engineer | Defines intent and authorizes sensitive operations |
+| AI assistant | Interprets requests, selects tools, evaluates feedback and plans subsequent actions |
+| MCP integration | Exposes narrowly scoped operations for approved project work |
+| Privileged control plane | Enforces approved resources, commands, policy and execution limits |
+| Development workspace | Holds approved project files and bounded job output |
+| Isolated job runner | Executes builds, dependencies, tests and other short-lived tasks |
+| Managed application runtime | Maintains application processes across independent jobs |
+| Validation channel | Returns exit status, logs, tests and UI evidence |
+| Restricted Git publisher | Enforces repository and branch authorization |
 
-## Example workflow
+## Representative engineering workflow
 
 ```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
 sequenceDiagram
     participant H as Engineer
     participant A as AI assistant
-    participant M as MCP tools
+    participant M as MCP control
     participant J as Job runner
     participant P as Application service
     participant G as Git publisher
-    H->>A: Request change to an approved project
+    H->>A: Request change to approved project
     A->>M: Read scoped project files
-    M-->>A: Sources and metadata
+    M-->>A: Source and metadata
     A->>M: Apply approved code changes
-    A->>M: Start or inspect application service
-    M->>P: Manage app lifecycle
+    A->>M: Start or inspect application
+    M->>P: Manage application lifecycle
     P-->>M: Application status
     A->>M: Run build and tests
     M->>J: Execute isolated job
-    J-->>M: Logs, exit code and results
-    M-->>A: Validation evidence
+    J-->>M: Exit code, logs, test results
+    M-->>A: Validation feedback
     A->>M: Request authorized publication
-    M->>G: Check repository and branch policy
+    M->>G: Check branch and repository policy
     G-->>M: Commit outcome or policy rejection
-    M-->>A: Result
-    A-->>H: Summary, evidence, remaining risks
+    M-->>A: Publication result
+    A-->>H: Evidence and remaining risks
 ```
 
-## Important architectural decisions
+## Design decisions
 
-### Scoped tools instead of general administrator access
-Tool access can be granted for specific development operations; it does not entail control of VM security policy or privileged infrastructure.
+**Scoped operations, not administrator access.** The assistant invokes defined tools; protected policy cannot be rewritten through those tools.
 
-### Job/runtime separation
-A conventional job ends when its command finishes. A separate service manager enables an application process to remain available for subsequent development or testing jobs. This decoupling supports iterative engineering and realistic application interaction.
+**Separate jobs from persistent services.** An isolated job finishes after its command. A managed application process can remain available during later independent jobs.
 
-### Git publication is a distinct capability
-Development jobs can modify project workspace files, while a restricted publisher mediates what reaches a remote Git repository. This supports branch restrictions and review.
+**Separate execution from publication.** Workspace modification does not automatically grant the ability to publish to arbitrary repositories or protected branches.
 
-### Resource limits as a design constraint
-The workspace and execution environment are bounded to prevent an individual task from exhausting host resources. Resource values are operational configuration, not part of the public interface contract.
+**Bounded resources.** CPU, RAM, storage and permitted paths are operational controls, not user-editable agent instructions.
 
-## Deployment and implementation visibility
+## Scope of verification
 
-This is a **logical architecture**, not a reproduction of private deployment details. Specific endpoint addresses, credentials, policy scripts, instance identifiers, and privileged enforcement mechanisms are deliberately excluded.
+Scoped acceptance scenarios tested tool-mediated file operations, language/runtime jobs, browser/GUI fixtures, persistent services, Git policy restrictions and connectivity after temporary SSH cleanup. General unattended SDLC execution and production deployment require their own end-to-end verification.
 
-## Boundaries of validation
-
-The logical components have been exercised through scoped fixtures and acceptance flows. Full integration against arbitrary external repositories, general production deployment, and unattended maintenance must be verified separately before being presented as operational capabilities.
+This public document intentionally omits infrastructure identifiers, privileged implementation code, credentials and enforcement configuration.
