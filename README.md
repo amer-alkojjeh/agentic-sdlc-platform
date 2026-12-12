@@ -2,7 +2,9 @@
 
 **A cloud-based Agentic AI platform for end-to-end software development workflows.**
 
-![Agentic AI](https://img.shields.io/badge/Agentic_AI-30343b?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-5865a7?style=flat-square) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10a37f?style=flat-square) ![Oracle Cloud](https://img.shields.io/badge/OCI-f80000?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square) ![Linux](https://img.shields.io/badge/Linux-343a40?style=flat-square) ![Podman](https://img.shields.io/badge/Podman-892ca0?style=flat-square) ![Git](https://img.shields.io/badge/Git-f05032?style=flat-square)
+![Agentic AI](https://img.shields.io/badge/Agentic%20AI-30343B) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?logo=openai&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-5865A7) ![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-OCI-F80000?logo=oracle&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04.5%20LTS-E95420?logo=ubuntu&logoColor=white) ![Podman](https://img.shields.io/badge/Podman-3.4.4-892CA0?logo=podman&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white) ![Git](https://img.shields.io/badge/Git-2.34.1-F05032?logo=git&logoColor=white)
 
 **Systems Architect & Engineer:** Amer Alkojjeh
 
