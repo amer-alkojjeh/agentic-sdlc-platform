@@ -12,62 +12,7 @@ The engineering objective is to support work across the **software development l
 
 ## System architecture
 
-<table width="100%"><tr><td align="center">
-<img src="https://api.iconify.design/lucide:bot.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>ChatGPT — Natural Language Interface</strong><br>
-<sub>Requirements · Architecture · Development · Maintenance</sub>
-</td></tr></table>
-
-<p align="center">↓</p>
-
-<table width="100%"><tr><td align="center">
-<img src="https://api.iconify.design/lucide:network.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Secure MCP Integration</strong><br>
-<sub>Controlled tools · Permission boundaries · Job orchestration</sub>
-</td></tr></table>
-
-<p align="center">↓</p>
-
-<table width="100%">
-<thead><tr><th align="center" colspan="2"><img src="https://api.iconify.design/lucide:cloud.svg?color=%23737373" width="24" height="24" alt=""><br>Oracle Cloud Infrastructure</th></tr></thead>
-<tbody>
-<tr>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:code-2.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Source Code</strong><br>
-<sub>Inspect &amp; modify</sub>
-</td>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:package.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Build &amp; Dependencies</strong><br>
-<sub>Isolated execution</sub>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:server.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Application Runtime</strong><br>
-<sub>Persistent services</sub>
-</td>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:check-circle.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Quality Assurance</strong><br>
-<sub>Tests &amp; GUI validation</sub>
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:git-branch.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Git Integration</strong><br>
-<sub>Controlled publishing</sub>
-</td>
-<td align="center" width="50%">
-<img src="https://api.iconify.design/lucide:shield-check.svg?color=%23737373" width="24" height="24" alt=""><br>
-<strong>Security</strong><br>
-<sub>Restricted access</sub>
-</td>
-</tr>
-</tbody></table>
+![Agentic SDLC system architecture](docs/assets/system-architecture.png)
 
 The AI assistant **requests** operations; separately protected controls **enforce** authorization, execution limits, and publishing restrictions. Long-running applications are managed independently of short-lived development jobs.
 
