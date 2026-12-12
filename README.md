@@ -1,72 +1,88 @@
 # Agentic SDLC Platform
 
-**Cloud-based Agentic AI engineering platform for tool-mediated software development.**
+**A cloud-based Agentic AI platform for end-to-end software development workflows.**
 
-**Systems architect & engineer:** Amer Alkojjeh  
-**Technologies:** Agentic AI · MCP · ChatGPT · OCI · Python · Linux · Podman · Git · CI/CD
+![Agentic AI](https://img.shields.io/badge/Agentic_AI-30343b?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-5865a7?style=flat-square) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10a37f?style=flat-square) ![Oracle Cloud](https://img.shields.io/badge/OCI-f80000?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square) ![Linux](https://img.shields.io/badge/Linux-343a40?style=flat-square) ![Podman](https://img.shields.io/badge/Podman-892ca0?style=flat-square) ![Git](https://img.shields.io/badge/Git-f05032?style=flat-square)
 
-A cloud-hosted development environment connecting a conversational AI assistant to explicitly permitted engineering operations through the **Model Context Protocol (MCP)**. The system combines controlled tool orchestration, isolated development jobs, a managed application runtime that persists across successive jobs, test execution, and restricted Git publication.
+**Systems Architect & Engineer:** Amer Alkojjeh
 
-The architectural objective is **end-to-end software development lifecycle (SDLC) automation**—from requirements and design through implementation, validation, deployment workflows, and maintenance. End-to-end scope does not imply that fully autonomous unattended delivery has already been demonstrated.
+The platform connects a conversational AI assistant to a controlled cloud development environment through the **Model Context Protocol (MCP)**. It combines scoped tool execution, isolated development jobs, a persistent application runtime, and policy-restricted Git operations.
 
-> **Portfolio showcase:** This public repository contains sanitized design documentation, a reproducible demonstration script, and a technical case study. The privileged services, live configuration, authentication material, and infrastructure implementation are kept private.
+The engineering objective is to support work across the **software development lifecycle (SDLC)**, from analysis and architecture to implementation, testing, release workflows, and maintenance. These are the platform's intended capabilities; the currently demonstrated acceptance scenarios are distinguished below from complete unattended delivery.
 
 ## System architecture
 
 ```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
 flowchart TB
-    H["Engineer / approval authority"] <--> A["ChatGPT<br/>Natural-language development interface"]
-    A <--> M["MCP tool interface<br/>Scoped operations"]
+    H["Engineer / approval authority"] <--> A["AI assistant<br/>Natural-language development"]
+    A <--> M["MCP tool interface<br/>Scoped engineering operations"]
     M --> C["Policy-enforcing control services"]
-    C --> J["Isolated development jobs<br/>Source, dependencies, builds, tests"]
-    C --> P["Managed application runtime<br/>Persists across successive jobs"]
-    C --> G["Restricted Git publisher"]
-    J --> E["Job results and test evidence"]
+    subgraph D["Bounded development environment"]
+        direction LR
+        J["Isolated development jobs<br/>Dependencies · Builds · Tests"]
+        P["Managed application runtime<br/>Persists across successive jobs"]
+        G["Restricted Git publisher<br/>Approved branches"]
+    end
+    C --> J
+    C --> P
+    C --> G
+    J --> E["Validation feedback<br/>Results · Logs · Exit codes"]
     P --> E
     E --> A
-    G --> R["Approved repository / branch"]
-    S["Protected infrastructure configuration"] -. "enforces boundaries" .-> C
+    G --> R["Authorized Git repository"]
+    S["Protected infrastructure policy"] -.-> C
 ```
 
-The AI assistant operates through a defined, limited interface—not through unrestricted privileged VM access.
+The AI assistant **requests** operations; separately protected controls **enforce** authorization, execution limits, and publishing restrictions. Long-running applications are managed independently of short-lived development jobs.
 
-## Demonstrated components
+## Capabilities
 
-Previously recorded acceptance checks covered MCP-based file operations, isolated Python/Java/Node.js development jobs, browser/GUI testing scenarios, persistent application execution across successive jobs, Git publishing restrictions, and successful connector operation after removal of temporary administrative SSH access.
+| Capability | Evidence level |
+|---|---|
+| MCP project discovery and file operations | ✓ Scoped acceptance |
+| Isolated Python, Java/Maven, and Node.js jobs | ✓ Scoped acceptance |
+| Browser and Linux GUI testing | ✓ Scoped acceptance |
+| Persistent application service between jobs | ✓ Scoped acceptance |
+| Authorized Git publishing and policy rejection | ✓ Scoped acceptance |
+| General unattended real-project SDLC execution | ○ Not yet demonstrated |
+| Production deployment and rollback | ○ Not yet demonstrated |
 
-These are scoped infrastructure and integration tests, **not** a claim that arbitrary applications can already complete an unattended production release.
+*✓ Previously reported integration/acceptance check · ○ Further verification required. The checks were recorded during December 2026 development sessions, not rerun by this portfolio repository.*
 
-## Documentation
+## Development workflow
 
-- [Architecture and workflow](docs/architecture.md) — components, trust boundaries, sequence and design decisions.
-- [Security model](docs/security.md) — privilege separation, isolation and protected publishing.
-- [Engineering case study](docs/case-study.md) — motivation, design trade-offs, results and limitations.
-- [Validation matrix](docs/validation.md) — demonstrated behavior versus work in progress.
-- [Demo walkthrough](demo/README.md) — a repeatable, sanitized multi-step scenario and recording guidance.
+```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
+flowchart LR
+    A["Inspect"] --> B["Design"] --> C["Implement"] --> D["Build"]
+    D --> E["Run"] --> F["Validate"]
+    F --> G{"Accepted?"}
+    G -- "Revise" --> C
+    G -- "Approved" --> H["Publish"]
+```
+
+This workflow describes the platform's architectural scope. The intended feedback loop is broader than any single successful test run; full unattended operation remains a separate validation objective.
 
 ## Engineering principles
 
-**Least privilege:** The model may request operations, while a separate privileged service applies policy.  
-**Isolation:** Development jobs run in bounded, disposable environments.  
-**Continuity:** Long-running applications are explicitly managed independently of individual jobs.  
-**Traceability:** Command outcomes, test failures and policy rejections are exposed through tool results.  
-**Version control:** Publishing uses restricted, authorized repository and branch operations.  
-**Human oversight:** Approval and protected operations remain separate from normal AI execution.
-
-## Project scope
-
-| Area | State |
+| Concern | Design approach |
 |---|---|
-| MCP-connected engineering operations | Demonstrated with acceptance fixtures |
-| Bounded development/test execution | Demonstrated |
-| Persistent application service between jobs | Demonstrated |
-| Controlled Git publication and policy rejection | Demonstrated in scoped tests |
-| Cross-language and GUI acceptance scenarios | Demonstrated in scoped tests |
-| General end-to-end execution against arbitrary real projects | Not yet established |
-| Autonomous production deployment and maintenance | Intended scope; not claimed as validated |
+| Least privilege | Purpose-built MCP tools and policy enforcement outside AI-writable code |
+| Execution isolation | Rootless, bounded development environments |
+| Runtime continuity | Managed application processes across successive jobs |
+| Observability | Job output, failures, application status, and test evidence |
+| Controlled delivery | Restricted Git publisher and branch-level safeguards |
+| Human oversight | Explicit authorization for protected operations |
 
-No privileged credentials, host endpoints, access keys, or internal policy-enforcement source code are published.
+## Documentation
 
----
+- [Architecture & workflow](docs/architecture.md) — components, execution sequence, and trade-offs.
+- [Security & trust boundaries](docs/security.md) — privilege separation and policy controls.
+- [Engineering case study](docs/case-study.md) — objectives, decisions, observed results, and remaining work.
+- [Validation matrix](docs/validation.md) — reported checks versus open milestones.
+- [Demonstration plan](demo/README.md) — a proposed recording script for a verifiable multi-step scenario.
 
-*This repository is a technical portfolio, not a public service endpoint.*
+## Public portfolio scope
+
+This repository publishes a **sanitized engineering case study**, not a deployable copy of the privileged infrastructure. Credentials, endpoints, sensitive configuration, and protected implementation details are not public. General unattended SDLC completion and production deployment are **goals**, not claimed verified results.
