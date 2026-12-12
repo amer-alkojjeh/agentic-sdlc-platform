@@ -14,7 +14,11 @@ The engineering objective is to support work across the **software development l
 
 ## System architecture
 
-![Agentic SDLC system architecture](docs/assets/system-architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/system-architecture-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/system-architecture-light.png">
+  <img alt="Agentic SDLC system architecture" src="docs/assets/system-architecture-light.png">
+</picture>
 
 The AI assistant **requests** operations; separately protected controls **enforce** authorization, execution limits, and publishing restrictions. Long-running applications are managed independently of short-lived development jobs.
 

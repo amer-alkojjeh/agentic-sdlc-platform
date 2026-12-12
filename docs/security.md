@@ -4,7 +4,11 @@ The primary boundary separates **what an AI assistant can request** from **what 
 
 ## Security architecture
 
-![Protected control plane and restricted execution environment](assets/security-architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/security-architecture-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/security-architecture-light.png">
+  <img alt="Protected control plane and restricted execution environment" src="assets/security-architecture-light.png">
+</picture>
 
 ## Controls
 
