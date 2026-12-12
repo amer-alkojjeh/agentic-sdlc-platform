@@ -12,27 +12,62 @@ The engineering objective is to support work across the **software development l
 
 ## System architecture
 
-```mermaid
-%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
-flowchart TB
-    H["Engineer / approval authority"] <--> A["AI assistant<br/>Natural-language development"]
-    A <--> M["MCP tool interface<br/>Scoped engineering operations"]
-    M --> C["Policy-enforcing control services"]
-    subgraph D["Bounded development environment"]
-        direction LR
-        J["Isolated development jobs<br/>Dependencies · Builds · Tests"]
-        P["Managed application runtime<br/>Persists across successive jobs"]
-        G["Restricted Git publisher<br/>Approved branches"]
-    end
-    C --> J
-    C --> P
-    C --> G
-    J --> E["Validation feedback<br/>Results · Logs · Exit codes"]
-    P --> E
-    E --> A
-    G --> R["Authorized Git repository"]
-    S["Protected infrastructure policy"] -.-> C
-```
+<table width="100%"><tr><td align="center">
+<img src="https://api.iconify.design/lucide:bot.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>ChatGPT — Natural Language Interface</strong><br>
+<sub>Requirements · Architecture · Development · Maintenance</sub>
+</td></tr></table>
+
+<p align="center">↓</p>
+
+<table width="100%"><tr><td align="center">
+<img src="https://api.iconify.design/lucide:network.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Secure MCP Integration</strong><br>
+<sub>Controlled tools · Permission boundaries · Job orchestration</sub>
+</td></tr></table>
+
+<p align="center">↓</p>
+
+<table width="100%">
+<thead><tr><th align="center" colspan="2"><img src="https://api.iconify.design/lucide:cloud.svg?color=%23737373" width="24" height="24" alt=""><br>Oracle Cloud Infrastructure</th></tr></thead>
+<tbody>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:code-2.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Source Code</strong><br>
+<sub>Inspect &amp; modify</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:package.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Build &amp; Dependencies</strong><br>
+<sub>Isolated execution</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:server.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Application Runtime</strong><br>
+<sub>Persistent services</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:check-circle.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Quality Assurance</strong><br>
+<sub>Tests &amp; GUI validation</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:git-branch.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Git Integration</strong><br>
+<sub>Controlled publishing</sub>
+</td>
+<td align="center" width="50%">
+<img src="https://api.iconify.design/lucide:shield-check.svg?color=%23737373" width="24" height="24" alt=""><br>
+<strong>Security</strong><br>
+<sub>Restricted access</sub>
+</td>
+</tr>
+</tbody></table>
 
 The AI assistant **requests** operations; separately protected controls **enforce** authorization, execution limits, and publishing restrictions. Long-running applications are managed independently of short-lived development jobs.
 
@@ -50,20 +85,6 @@ The AI assistant **requests** operations; separately protected controls **enforc
 
 *✓ Previously reported integration/acceptance check · ○ Further verification required. The checks were recorded during December 2026 development sessions, not rerun by this portfolio repository.*
 
-## Development workflow
-
-```mermaid
-%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
-flowchart LR
-    A["Inspect"] --> B["Design"] --> C["Implement"] --> D["Build"]
-    D --> E["Run"] --> F["Validate"]
-    F --> G{"Accepted?"}
-    G -- "Revise" --> C
-    G -- "Approved" --> H["Publish"]
-```
-
-This workflow describes the platform's architectural scope. The intended feedback loop is broader than any single successful test run; full unattended operation remains a separate validation objective.
-
 ## Engineering principles
 
 | Concern | Design approach |
@@ -77,8 +98,8 @@ This workflow describes the platform's architectural scope. The intended feedbac
 
 ## Documentation
 
-- [Architecture & workflow](docs/architecture.md) — components, execution sequence, and trade-offs.
-- [Security & trust boundaries](docs/security.md) — privilege separation and policy controls.
+- [Architecture](docs/architecture.md) — components, responsibilities, and engineering trade-offs.
+- [Security architecture](docs/security.md) — trust boundaries, privilege separation, and policy controls.
 - [Engineering case study](docs/case-study.md) — objectives, decisions, observed results, and remaining work.
 - [Validation matrix](docs/validation.md) — reported checks versus open milestones.
 - [Demonstration plan](demo/README.md) — a proposed recording script for a verifiable multi-step scenario.
