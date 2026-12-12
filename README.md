@@ -6,8 +6,6 @@
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04.5%20LTS-E95420?logo=ubuntu&logoColor=white) ![Podman](https://img.shields.io/badge/Podman-3.4.4-892CA0?logo=podman&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white) ![Git](https://img.shields.io/badge/Git-2.34.1-F05032?logo=git&logoColor=white)
 
-**Systems Architect & Engineer:** Amer Alkojjeh
-
 The platform connects a conversational AI assistant to a controlled cloud development environment through the **Model Context Protocol (MCP)**. It combines scoped tool execution, isolated development jobs, a persistent application runtime, and policy-restricted Git operations.
 
 The engineering objective is to support work across the **software development lifecycle (SDLC)**, from analysis and architecture to implementation, testing, release workflows, and maintenance. These are the platform's intended capabilities; the currently demonstrated acceptance scenarios are distinguished below from complete unattended delivery.
