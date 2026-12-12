@@ -21,10 +21,11 @@ The platform connects conversational AI to a controlled cloud development enviro
 | --- | --- |
 | AI interface & protocol | ![Agentic AI](https://img.shields.io/badge/Agentic%20AI-30343B) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?logo=openai&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-5865A7) |
 | Cloud & isolation | ![Oracle Cloud](https://img.shields.io/badge/Oracle%20Cloud-OCI-F80000?logo=oracle&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04.5%20LTS-E95420?logo=ubuntu&logoColor=white) ![Podman](https://img.shields.io/badge/Podman-3.4.4-892CA0?logo=podman&logoColor=white) |
-| Development runtimes | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white) ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) |
+| Exercised development runtimes | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white) ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) |
+| Potential toolchain / ecosystem extensions — **not yet validated** | ![C# / .NET](https://img.shields.io/badge/C%23%20%2F%20.NET-512BD4?logo=dotnet&logoColor=white) ![C++](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=white) ![SAP / ABAP](https://img.shields.io/badge/SAP%20%2F%20ABAP-0FAAFF?logo=sap&logoColor=white) |
 | Testing & version control | ![Selenium](https://img.shields.io/badge/Selenium-43B02A?logo=selenium&logoColor=white) ![Git](https://img.shields.io/badge/Git-2.34.1-F05032?logo=git&logoColor=white) |
 
-*Versions appear only where established in the platform's previously recorded deployment inventory.*
+*Versions appear only where established in the platform's previously recorded deployment inventory. C#/.NET, C++, and SAP/ABAP are examples of possible extensions—not claims of installed runtimes, configured SAP connectivity, or tested execution.*
 
 ## System architecture
 
