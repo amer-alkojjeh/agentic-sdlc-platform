@@ -1,47 +1,56 @@
 # Security and trust boundaries
 
-Security is a core engineering requirement: an AI assistant can request an allowed operation, but cannot independently expand the set of operations it is authorized to perform.
+The primary boundary separates **what an AI assistant can request** from **what the independently protected control services authorize**. The assistant does not manage its own security policy.
 
-## Trust model
+## Trust zones
 
-1. **User / engineer:** Establishes intent, approves sensitive operations and owns project policies.
-2. **Assistant:** Untrusted with respect to infrastructure privilege. Generates requests but does not define host-enforced policy.
-3. **MCP service:** Exposes a constrained interface for workspace, build, test, service management and publication tasks.
-4. **Job executor:** Runs tasks in a lower-privileged, bounded environment; cannot rewrite the privileged control plane.
-5. **Privileged control plane:** Owns protected configuration, authorization, scope and host resource boundaries.
-6. **Publisher:** Validates remote repository and branch operations separately from development execution.
+```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#171717", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#c2c2c2", "lineColor": "#b2b2b2", "secondaryColor": "#171717", "tertiaryColor": "#111111"}}}%%
+flowchart LR
+    subgraph I["AI and intent"]
+        A["AI assistant"]
+        H["Human approval"]
+    end
+    subgraph X["Bounded execution"]
+        M["Scoped MCP interface"]
+        J["Isolated job runner"]
+        P["Managed application service"]
+    end
+    subgraph C["Protected enforcement"]
+        E["Authorization and resource policy"]
+        G["Restricted Git publisher"]
+        F["Protected infrastructure configuration"]
+    end
+    A --> M
+    H --> E
+    M --> E
+    E --> J
+    E --> P
+    E --> G
+    F -.-> E
+```
 
-## Design controls
+## Controls
 
-| Control | Reason |
+| Control | Purpose |
 |---|---|
-| Explicit tool surface | Avoid exposing a general-purpose privileged shell |
-| Rootless container execution | Reduce privilege of development workloads |
-| Workspace confinement | Prevent writes outside approved project areas |
-| Execution quotas | Bound memory, storage, runtime and concurrent work |
-| Protected configuration ownership | Prevent AI-editable code from changing its own restrictions |
-| Git branch policy | Constrain publication and reject protected operations |
-| Human authorization | Reserve high-impact decisions for the engineer |
-| Status and audit evidence | Make execution and rejection outcomes inspectable |
+| Scoped tool interface | No unrestricted privileged shell exposed to the assistant |
+| Rootless container execution | Lower the privilege of development workloads |
+| Workspace confinement | Prevent writes outside the approved project area |
+| Execution quotas | Bound resource consumption |
+| Protected configuration ownership | Prevent AI-writable code from changing enforcement policy |
+| Branch-constrained publishing | Require authorized repository and branch operations |
+| Human authorization | Reserve sensitive actions for the engineer |
+| Traceable results | Expose execution and rejection outcomes for review |
 
-## Verification themes
+## Validation and limitations
 
-Acceptance exercises included allowed operations and deliberately forbidden operations, including protected Git actions. A temporary administrative SSH route used for maintenance was removed, followed by a fresh connector acceptance check.
+Previous acceptance scenarios exercised both permitted operations and rejected operations, including protected Git actions. After removing a temporary administrative SSH route, a fresh connector acceptance test was reported successful.
 
-This is evidence of selected policy outcomes, **not** a comprehensive penetration test or a formal security certification.
+These are selected integration checks, **not** a comprehensive penetration test or security certification. Containers alone do not guarantee isolation; defense in depth also depends on host permissions, networking, resource limits, authorization and independent policy ownership.
 
-## Public repository policy
+## Public portfolio policy
 
-Never publish:
-- Cloud tenancy identifiers, instance addresses, public/private keys, tokens or passwords.
-- Exact firewall/routing policy, SSH details or privileged daemon source.
-- Production credentials, private project code, unpublished logs containing secrets.
-- Internal account identifiers or complete platform configuration exports.
+Do not publish private credentials, instance addresses, account identifiers, firewall policy, unpublished project source, sensitive logs or privileged control implementation. These diagrams show **logical trust zones**, not operational network topology.
 
-Safe portfolio materials include sanitized architecture diagrams, interface descriptions, high-level policy reasoning and synthetic test fixtures.
-
-## Threats and limitations
-
-A bounded job environment still executes model-selected code and should be treated as potentially hostile. Containerization alone is not a security guarantee. Defense-in-depth is provided by privilege separation, authorization, network and filesystem restrictions, resource quotas, controlled publication and human review.
-
-Future improvements should include independently repeatable threat-model tests, artifact provenance, immutable audit records, workload egress policy verification and disaster recovery drills.
+Future work includes repeatable adversarial authorization tests, audit integrity, workload egress verification, artifact provenance and recovery drills.
