@@ -7,7 +7,7 @@ The primary boundary separates **what an AI assistant can request** from **what 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/security-architecture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/security-architecture-light.png">
-  <img alt="Protected control plane and restricted execution environment" src="assets/security-architecture-light.png">
+  <img alt="Protected control plane and restricted execution environment" src="assets/security-architecture-light.png" width="700">
 </picture>
 
 ## Controls
