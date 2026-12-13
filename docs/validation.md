@@ -14,6 +14,21 @@ This page distinguishes **reported acceptance evidence** from **future verificat
 | Complete autonomous development of arbitrary software | Not demonstrated | Open milestone |
 | Production deployment and rollback | Not demonstrated | Open milestone |
 
+## OCI Dev Automation tool discovery in normal Chat
+
+On 13 December 2026, OCI Dev Automation worked in ChatGPT Work, but normal Chat exposed none of its tools. The older read-only connector continued to work in normal Chat. Direct MCP discovery listed 23 tools, and calling `project_list` returned the approved test project `smoke`. These checks established that the VM and MCP service were reachable.
+
+Two changes were made to the existing integration:
+
+1. The MCP server was updated to advertise `project_list` as read-only. Direct MCP discovery confirmed the annotation, but normal Chat still exposed no tools after a refresh of the per-connection catalog.
+2. The existing app was switched from dynamic per-connection discovery to the shared workspace tool catalog. This matched the older connector's discovery configuration. The Admin Console fetched all 23 tools and showed `project_list` enabled under **Read tools**. The app retained its existing identity, Secure MCP Tunnel, authentication, and action permissions.
+
+The backend and Work returned `smoke` after the catalog change. The operator then confirmed that the connector worked in normal Chat. This was an acceptance check for the connector in this workspace. The configuration change did not establish the behavior of every tool or other workspaces.
+
+To reproduce the acceptance check, start a normal Chat in the intended workspace, select **@OCI Dev Automation**, and request exactly `project_list`. The test environment should return `smoke`. A successful call in Work alone does not verify normal Chat tool discovery.
+
+See [Manage dynamic tools](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors#manage-dynamic-tools) for how shared and per-connection catalogs are populated.
+
 ## What a convincing public demo should prove
 
 A reproducible demonstration should capture:
